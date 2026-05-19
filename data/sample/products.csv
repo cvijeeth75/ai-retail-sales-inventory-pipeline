@@ -1,0 +1,11 @@
+sku,product_name,category,subcategory,brand,unit_price,unit_cost
+SKU-4471,Premium Dog Food 12lb,Pet Food,Dog,Acme,32.99,18.50
+SKU-4488,Cat Litter 20lb,Pet Food,Cat,FreshPaw,18.49,9.20
+SKU-5102,Organic Cleaner 32oz,Household,Cleaning,GreenHome,8.99,3.40
+SKU-5117,Paper Towels 12pk,Household,Paper,SoftRoll,21.50,11.00
+SKU-6201,Wireless Earbuds Pro,Electronics,Audio,SoundCo,89.99,42.00
+SKU-6233,USB-C Cable 6ft,Electronics,Cables,LinkUp,12.99,3.80
+SKU-7301,Yoga Mat 6mm,Fitness,Mats,FlexFit,29.99,12.50
+SKU-7322,Resistance Band Set,Fitness,Bands,FlexFit,18.99,6.10
+SKU-8401,Coffee Beans 12oz,Grocery,Coffee,RoastHouse,14.99,6.40
+SKU-8455,Granola 16oz,Grocery,Breakfast,DayBreak,7.49,2.90

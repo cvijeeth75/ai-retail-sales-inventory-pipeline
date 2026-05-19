@@ -1,0 +1,55 @@
+name: scheduled-pipeline-run
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_DB: retail_dw
+          POSTGRES_USER: retail
+          POSTGRES_PASSWORD: retail_dev_pw
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      POSTGRES_HOST: localhost
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: retail_dw
+      POSTGRES_USER: retail
+      POSTGRES_PASSWORD: retail_dev_pw
+      LLM_PROVIDER: ${{ vars.LLM_PROVIDER }}
+      AWS_REGION: ${{ vars.AWS_REGION }}
+      BEDROCK_MODEL_ID: ${{ vars.BEDROCK_MODEL_ID }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Initialize warehouse
+        run: |
+          psql "postgresql://retail:retail_dev_pw@localhost:5432/retail_dw" -f sql/ddl/01_star_schema.sql
+      - name: Run pipeline
+        run: |
+          python -m src.run_pipeline --config configs/pipeline.yaml --skip-ai

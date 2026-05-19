@@ -1,0 +1,13 @@
+customer_id,first_name,last_name,email_hash,city,state,country,signup_date,customer_segment
+CUST-001,Alex,Rivera,ah1,Austin,TX,US,2025-08-12,returning
+CUST-002,Sam,Chen,bh2,Dallas,TX,US,2025-09-03,new
+CUST-003,Jamie,Lee,ch3,Houston,TX,US,2026-01-15,returning
+CUST-004,Pat,Singh,dh4,Phoenix,AZ,US,2025-11-22,loyal
+CUST-005,Riley,Park,eh5,Denver,CO,US,2026-02-04,new
+CUST-006,Quinn,Morgan,fh6,Seattle,WA,US,2024-12-08,loyal
+CUST-007,Drew,Garcia,gh7,Chicago,IL,US,2025-07-19,returning
+CUST-008,Casey,Liu,hh8,Atlanta,GA,US,2026-03-11,new
+CUST-009,Morgan,Hall,ih9,Miami,FL,US,2025-10-30,returning
+CUST-010,Jordan,Cruz,jh10,Boston,MA,US,2025-06-14,loyal
+CUST-011,Avery,Khan,kh11,Portland,OR,US,2026-04-01,new
+CUST-012,Skyler,Brooks,lh12,Nashville,TN,US,2025-05-22,returning

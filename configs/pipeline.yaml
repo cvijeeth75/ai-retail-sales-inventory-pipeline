@@ -1,0 +1,40 @@
+pipeline:
+  name: retail_daily_analytics
+  owner: data-eng
+  run_date: "2026-05-18"
+
+sources:
+  orders:
+    type: csv
+    path: data/sample/orders.csv
+  order_items:
+    type: csv
+    path: data/sample/order_items.csv
+  products:
+    type: csv
+    path: data/sample/products.csv
+  customers:
+    type: csv
+    path: data/sample/customers.csv
+  inventory_snapshot:
+    type: csv
+    path: data/sample/inventory_snapshot.csv
+  fulfillment:
+    type: csv
+    path: data/sample/fulfillment.csv
+
+warehouse:
+  schema_bronze: bronze
+  schema_silver: silver
+  schema_gold: gold
+
+analytics:
+  revenue_lookback_days: 28
+  cohort_lookback_months: 3
+  stockout_forecast_horizon_days: 7
+  fulfillment_sla_hours: 48
+
+ai_insights:
+  enabled: true
+  max_tokens: 700
+  temperature: 0.2

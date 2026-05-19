@@ -1,0 +1,4 @@
+# Optional: install Airflow only if you want to run the DAG locally.
+# The DAG file under airflow/dags/ is self-contained and Airflow does not
+# need to be in the main pipeline requirements.
+apache-airflow==2.10.2

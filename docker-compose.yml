@@ -1,0 +1,20 @@
+version: "3.9"
+services:
+  postgres:
+    image: postgres:15
+    container_name: retail_dw
+    environment:
+      POSTGRES_DB: retail_dw
+      POSTGRES_USER: retail
+      POSTGRES_PASSWORD: retail_dev_pw
+    ports:
+      - "5432:5432"
+    volumes:
+      - retaildata:/var/lib/postgresql/data
+      - ./sql/ddl/01_star_schema.sql:/docker-entrypoint-initdb.d/01_star_schema.sql:ro
+  adminer:
+    image: adminer
+    ports:
+      - "8080:8080"
+volumes:
+  retaildata:
